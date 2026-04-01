@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fridge Hero 🍳</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Fridge Hero 🍳</h1>
+            <p>Turn your leftovers into a feast!</p>
+        </header>
+
+        <main class="main-content">
+            <section class="card config-card">
+                <label class="input-label" for="apiKey">Groq API Key 🔑</label>
+                <input class="text-input" type="password" id="apiKey" placeholder="Enter your Groq API key to proceed">
+                <small class="helper-text">Your key stays locally in your browser.</small>
+            </section>
+
+            <section class="card input-card">
+                <h2>What's in your fridge?</h2>
+                <div class="ingredients-container">
+                    <input class="text-input" type="text" id="ingredient1" placeholder="e.g. Chicken breast">
+                    <input class="text-input" type="text" id="ingredient2" placeholder="e.g. Rice constraint">
+                    <input class="text-input" type="text" id="ingredient3" placeholder="e.g. Broccoli">
+                </div>
+
+                <button id="cookBtn" class="magic-btn">Cook Magic ✨</button>
+            </section>
+
+            <div id="loading" class="hidden loading-container">
+                <div class="spinner"></div>
+                <p>Consulting the culinary gods...</p>
+            </div>
+
+            <section id="resultCard" class="card result-card hidden">
+                <div class="result-header">
+                    <h2>Your Recipe Magic</h2>
+                </div>
+                <div id="recipeContent" class="recipe-content"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- We use marked.js to render the markdown response from Gemini -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
